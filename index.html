@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adria Estevam</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script defer src="js/carousel.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/project-card.js"></script>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="#about">About Me</a>
+        <a href="#projects">Projects</a>
+    </nav>
+</header>
+
+<main>
+
+    <section id="about" class="hero">
+
+        <div class="profile-image">
+            <img src="assets/images/profile.png" alt="Profile picture">
+        </div>
+
+        <div class="hero-content">
+            <h1>Adria Estevam</h1>
+
+            <p>
+                Software Engineer focused on Cloud Native technologies,
+                Kubernetes, Go and Infrastructure.
+            </p>
+
+            <div id="tech-carousel" class="tech-carousel"></div>
+
+        </div>
+
+    </section>
+
+    <section id="projects">
+
+        <div class="projects-container">
+
+            <div class="projects-header">
+                <h2>Projects</h2>
+                <p>Things I’ve built across different environments and contexts.</p>
+            </div>
+
+            <div class="projects-block">
+                <h3>Professional Projects</h3>
+                <p>Work-related engineering projects.</p>
+
+                <div id="professional-grid" class="projects-grid"></div>
+                <button class="show-more" data-target="professional">Show more</button>
+            </div>
+
+            <div class="projects-block">
+                <h3>Personal Projects</h3>
+                <p>Experiments, learning and side projects.</p>
+
+                <div id="personal-grid" class="projects-grid"></div>
+                <button class="show-more" data-target="personal">Show more</button>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
