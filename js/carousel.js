@@ -1,10 +1,17 @@
 const techs = [
-    "Go",
     "Kubernetes",
     "Docker",
+    "Helm", 
+    "Terraform",
+    "Python",
+    "Go",
+    "Jenkins",
+    "GitLab CI/CD",
     "Prometheus",
-    "Grafana",
     "OpenTelemetry",
+    "Grafana",
+    "AWS",
+    "Azure",
     "Linux"
 ];
 
