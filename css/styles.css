@@ -348,6 +348,14 @@ section {
     height: 16px;
 }
 
+.project-button-professional {
+    background: var(--color-btn-bg);
+}
+
+.project-button-professional:hover {
+    background: var(--color-btn-hover);
+}
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
