@@ -1,0 +1,376 @@
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+    --color-bg: #f5f7fa;
+    --color-white: #fff;
+    --color-text: #222;
+    --color-text-muted: #555;
+    --color-border: #e5e7eb;
+    --color-link: #0077cc;
+    --color-btn-bg: #111827;
+    --color-btn-hover: #374151;
+
+    --status-finished-bg: #ecfdf5;
+    --status-finished-text: #047857;
+    --status-finished-border: #a7f3d0;
+    --status-finished-dot: #10b981;
+
+    --status-ongoing-bg: #eff6ff;
+    --status-ongoing-text: #1d4ed8;
+    --status-ongoing-border: #bfdbfe;
+    --status-ongoing-dot: #3b82f6;
+
+    --status-starting-bg: #fffbeb;
+    --status-starting-text: #b45309;
+    --status-starting-border: #fde68a;
+    --status-starting-dot: #f59e0b;
+
+    --radius-card: 16px;
+    --radius-btn: 8px;
+    --radius-pill: 999px;
+
+    --shadow-card-hover: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+    --card-height: 420px;
+    --card-img-height: 160px;
+}
+
+/* ============================================================
+   GLOBAL
+   ============================================================ */
+html, body {
+    height: 100%;
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+    overflow-y: scroll;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+    position: sticky;
+    top: 0;
+    background: var(--color-white);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--color-link);
+}
+
+/* ============================================================
+   SECTIONS (scroll-snap)
+   ============================================================ */
+section {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+    max-width: 1100px;
+    margin: auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+}
+
+.profile-image img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.hero-content h1 {
+    margin-bottom: 1rem;
+    font-size: 3rem;
+}
+
+.hero-content p {
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+}
+
+.tech-carousel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.tech-carousel span {
+    background: var(--color-white);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid #ddd;
+}
+
+/* ============================================================
+   PROJECTS SECTION
+   ============================================================ */
+#projects {
+    align-items: flex-start;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.projects-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.projects-header {
+    margin-bottom: 2rem;
+}
+
+.projects-header h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.projects-header p,
+.projects-block p {
+    color: #666;
+}
+
+.projects-block {
+    margin-top: 3rem;
+}
+
+.projects-block h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+}
+
+.projects-block p {
+    margin-bottom: 1.5rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.show-more {
+    margin-top: 1rem;
+    padding: 10px 14px;
+
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 0.9rem;
+}
+
+.show-more:hover {
+    background: #f3f4f6;
+}
+
+/* ============================================================
+   PROJECT CARD
+   ============================================================ */
+.project-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: var(--card-height);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.project-image {
+    width: 100%;
+    height: var(--card-img-height);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.project-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.project-description {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+    flex: 1;
+}
+
+/* ============================================================
+   STATUS BADGE
+   ============================================================ */
+.status {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid #ddd;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status.finished {
+    background: var(--status-finished-bg);
+    color: var(--status-finished-text);
+    border-color: var(--status-finished-border);
+}
+.status.finished .status-dot { background: var(--status-finished-dot); }
+
+.status.ongoing {
+    background: var(--status-ongoing-bg);
+    color: var(--status-ongoing-text);
+    border-color: var(--status-ongoing-border);
+}
+.status.ongoing .status-dot { background: var(--status-ongoing-dot); }
+
+.status.starting {
+    background: var(--status-starting-bg);
+    color: var(--status-starting-text);
+    border-color: var(--status-starting-border);
+}
+.status.starting .status-dot { background: var(--status-starting-dot); }
+
+/* ============================================================
+   PROJECT BUTTON
+   ============================================================ */
+.project-button {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-btn);
+    background: var(--color-btn-bg);
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.2s ease;
+}
+
+.project-button:hover {
+    background: var(--color-btn-hover);
+}
+
+.project-button img {
+    width: 16px;
+    height: 16px;
+}
+
+.project-button-professional {
+    background: var(--color-btn-bg);
+}
+
+.project-button-professional:hover {
+    background: var(--color-btn-hover);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-image img {
+        width: 180px;
+        height: 180px;
+    }
+
+    nav {
+        gap: 1rem;
+    }
+}
