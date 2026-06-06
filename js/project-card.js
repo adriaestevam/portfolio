@@ -1,6 +1,23 @@
 function createProjectCard(project) {
     const card = document.createElement("div");
     card.className = "project-card";
+    
+    const button = project.type === "professional"
+        ? `
+            <a class="project-button project-button-professional"
+               href="${project.link}"
+               target="_blank">
+                Visit Website
+            </a>
+        `
+        : `
+            <a class="project-button"
+               href="${project.github}"
+               target="_blank">
+                <img src="assets/icons/github-white-icon.svg" alt="GitHub">
+                Code
+            </a>
+        `;
 
     card.innerHTML = `
         <div class="project-image">
@@ -22,17 +39,13 @@ function createProjectCard(project) {
                 ${project.description}
             </p>
 
-            <a class="project-button" href="${project.github}" target="_blank">
-                <img src="assets/icons/github-white-icon.svg">
-                Code
-            </a>
+            ${button}
 
         </div>
     `;
 
     return card;
 }
-
 function getStatusClass(status) {
     switch (status.toLowerCase()) {
         case "finished":
@@ -46,3 +59,5 @@ function getStatusClass(status) {
             return "default";
     }
 }
+
+
